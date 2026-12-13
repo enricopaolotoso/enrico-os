@@ -41,7 +41,7 @@ const groups = [
         <span role="status"></span>
       </header>
       <img class="portrait" src="/images/foto-profilo-enricotoso.jpg" alt="" width="90" height="90" />
-      <h1>{site.name}</h1>
+      <h1><a href="/enrico-toso/" title="Chi sono">{site.name}</a></h1>
       <p>{site.role} · Milano e Padova</p>
       {groups.map(group => (
         <nav aria-label={group.title}>
@@ -56,6 +56,7 @@ const groups = [
           ))}
         </nav>
       ))}
+      <footer><a href={`mailto:${site.email}`}>Scrivimi</a> · <a href="/privacy/">Privacy e cookie</a></footer>
     </article>
   </main>
 </BaseLayout>
@@ -123,10 +124,13 @@ const groups = [
     color: white; background: #242428; border-radius: 8px; font-size: 12px;
   }
   .portrait { margin: auto; object-fit: cover; border-radius: 50%; border: 3px solid white; box-shadow: 0 3px 12px #17204b29; }
+  h1 a { color: inherit; }
   h1 { margin: 8px 0 0; font-size: 29px; letter-spacing: -.04em; }
   p { margin: 0 0 20px; color: #494953; }
   nav { margin-top: 14px; border-radius: 16px; background: #ffffffda; }
-  a {
+  footer { margin-top: 15px; color: #464654; font-size: 13px; }
+  footer a { color: inherit; padding: 6px; }
+  nav a {
     position: relative;
     display: flex;
     align-items: center;

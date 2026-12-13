@@ -74,6 +74,9 @@ const menuItems: Menu[] = [
         <button type="button" data-open="settings" role="menuitem">
           Informazioni su di me
         </button>
+        <a role="menuitem" href="/enrico-toso/">Chi sono</a>
+        <a role="menuitem" href="/links/">I miei link</a>
+        <a role="menuitem" href="/privacy/">Privacy e cookie</a>
         <button type="button" data-item="readme" role="menuitem">
           README.md
         </button>
@@ -88,7 +91,17 @@ const menuItems: Menu[] = [
     </div>
 
     <strong class="menu-app" id="activeAppName">Desktop</strong>
+    <h1 class="portfolio-name"><a class="menu-shortcut" href="/enrico-toso/" title="Chi sono">{site.name}</a></h1>
+    <button class="menu-shortcut" data-open="mail">Scrivimi</button>
 
+    <div class="menu-group compact-menu">
+      <button class="menu-trigger" type="button" aria-label="Azioni">•••</button>
+      <div class="menu-dropdown" role="menu">
+        {menuItems.flatMap(menu => menu.items).map(item => (
+          <button type="button" role="menuitem" data-open={item.action} data-item={item.item} data-command={item.command} disabled={item.disabled}>{item.label}</button>
+        ))}
+      </div>
+    </div>
     <nav class="menu-items" aria-label="Menu applicazione">
       {menuItems.map((menu) => (
         <div class="menu-group">

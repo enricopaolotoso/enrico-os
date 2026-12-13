@@ -42,7 +42,7 @@ const personSchema = {
   alternateName: [...new Set([site.fullName, site.alternateName])],
   jobTitle: site.role,
   disambiguatingDescription: site.disambiguatingDescription,
-  description: site.description,
+  description: site.disambiguatingDescription,
   email: site.email,
   image: `${site.url}/images/foto-profilo-enricotoso.jpg`,
   address: {
@@ -167,15 +167,26 @@ const structuredData = robots.includes('noindex') ? []
     <meta property="og:image:type" content="image/jpeg" />
     <meta name="theme-color" content="#0b1220" />
     {structuredData.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9ZCGFDD1KW"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-9ZCGFDD1KW');
+      (() => {
+        try {
+          if (localStorage.getItem('analytics') !== 'yes') return;
+        } catch { return; }
+        window.addEventListener('storage', event => {
+          if (!event.key || (event.key === 'analytics' && event.newValue !== 'yes')) {
+            window['ga-disable-G-9ZCGFDD1KW'] = true;
+          }
+        });
+        if (location.hostname !== 'enricotoso.com') return;
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9ZCGFDD1KW', { allow_google_signals: false, allow_ad_personalization_signals: false });
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9ZCGFDD1KW';
+        document.head.appendChild(script);
+      })();
     </script>
   </head>
   <body>

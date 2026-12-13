@@ -48,266 +48,66 @@ export const fileSystem: FileSystemItem = {
   description: 'Il desktop del mio portfolio.',
   children: [
     {
-  id: 'readme',
-  name: 'README.md',
-  type: 'document',
-  path: '/Desktop/README.md',
-  icon: 'MD',
-  aspectRatio: 'portrait',
-  mimeType: 'text/markdown',
-  description:
-    'Guida al portfolio: app, cartelle, progetti e scorciatoie per esplorare il mio desktop personale.',
-  content: `# Enrico Toso
+      id: 'readme',
+      name: 'README.md',
+      type: 'document',
+      path: '/Desktop/README.md',
+      icon: 'MD',
+      aspectRatio: 'portrait',
+      mimeType: 'text/markdown',
+      description: 'Da dove cominciare se hai appena aperto il mio Mac.',
+      content: `Ciao, sono Enrico.
 
-Ciao, sono **Enrico Toso**, digital builder a Milano e Padova.
+Sul desktop c’è un video che ho pubblicato su YouTube nel 2016. Avevo dodici anni, più o meno. È uno dei file più vecchi che ho lasciato qui.
 
-Costruisco brand, siti web, e-commerce, contenuti e progetti digitali combinando identità, comunicazione, tecnologia, marketing e AI.
+Nel 2020 ho iniziato a creare filtri per le mie storie su Instagram. Poi li ho proposti anche a locali, eventi e artisti. Qualche anno dopo, con un gruppo di amici, ho riempito un teatro per un corto di un quarto d’ora.
 
-Il mio nome completo è **Enrico Paolo Toso**, ma online uso principalmente Enrico Toso.
+Oggi passo da Padova a Milano, dai siti che realizzo in Netmarket alle magliette di Raviez. A volte il lavoro è scegliere una frase da stampare. Altre volte è capire dove finisce la richiesta che hai appena inviato da un sito.
 
-Questo sito è il mio portfolio personale: non una pagina statica, ma un piccolo desktop interattivo dove raccogliere progetti, esperimenti, appunti, contenuti e parti del mio percorso.
+Ho lasciato le cose un po’ sparse, come sul mio Mac.
 
----
+Apri “La mia storia” per andare in ordine. In “Raviez” trovi le foto e i numeri del brand. Se invece vuoi sapere cosa ascolto mentre lavoro, c’è Spotify nel Dock.
 
-## Cosa faccio
-
-Lavoro su progetti digitali che uniscono più livelli:
-
-- identità visiva e direzione creativa;
-- siti web e interfacce digitali;
-- e-commerce e sistemi di vendita online;
-- contenuti per social e campagne;
-- advertising e strategie di acquisizione;
-- automazioni, workflow e strumenti AI;
-- sviluppo di brand e progetti proprietari.
-
-Mi interessa costruire cose che non siano solo belle da vedere, ma che abbiano una logica, una struttura e una direzione.
-
----
-
-## Dove lavoro
-
-Sono cresciuto dentro **Netmarket**, agenzia di comunicazione e digital con sede in Veneto.
-
-Lì lavoro su siti web, branding, marketing, contenuti, e-commerce e strategie digitali per aziende, brand e attività locali.
-
-Accanto al lavoro in agenzia porto avanti anche progetti personali, tra cui **Raviez**, un brand streetwear nato come laboratorio reale su identità, community, contenuto e vendita online.
-
----
-
-## Perché “digital builder”
-
-Non mi riconosco in una sola etichetta.
-
-Non sono solo un designer, solo uno sviluppatore, solo un marketer o solo un creator.
-
-Mi interessa il punto in cui queste cose si incontrano: trasformare un’idea in qualcosa che esiste davvero, funziona, comunica, vende, cresce e lascia una traccia.
-
-Per questo uso il termine **digital builder**.
-
-Costruire, per me, significa collegare:
-
-\`\`\`txt
-idea → identità → prodotto → contenuto → distribuzione → crescita
-\`\`\`
-
----
-
-## Cosa trovi in questo sito
-
-Questo portfolio è organizzato come un desktop.
-
-Puoi aprire cartelle, file e applicazioni per esplorare parti diverse del mio lavoro e della mia identità digitale.
-
-### Finder
-
-La mappa principale del sito.
-
-Qui trovi cartelle, documenti, immagini, progetti e contenuti organizzati come in un file system.
-
-### Progetti
-
-Una raccolta di lavori, esperimenti e case study legati a web, branding, e-commerce, contenuti e progetti digitali.
-
-### Raviez
-
-Il mio progetto streetwear e direct-to-consumer.
-
-Un laboratorio pratico su brand identity, prodotto, comunicazione, community e vendita online.
-
-### Netmarket
-
-Il contesto professionale in cui lavoro ogni giorno su siti web, comunicazione, marketing, contenuti e soluzioni digitali per clienti reali.
-
-### Creator Archive
-
-Una parte del mio percorso legata alla creazione di contenuti, ai social, a TikTok, YouTube Shorts, Instagram e ai formati digitali nativi delle piattaforme.
-
-### Spotify
-
-Una sezione più personale, con playlist pubbliche, artisti e tracce più ascoltate.
-
-Non serve a spiegare cosa faccio, ma a mostrare una parte del mio immaginario.
-
-### Terminale
-
-Una piccola interfaccia testuale per esplorare comandi, scorciatoie e dettagli nascosti del sito.
-
-### Mail
-
-Il modo più diretto per contattarmi.
-
----
-
-## Stack e strumenti
-
-Uso strumenti diversi in base al progetto, ma lavoro spesso con:
-
-- WordPress;
-- WooCommerce;
-- Elementor;
-- Astro;
-- HTML, CSS e JavaScript;
-- GitHub;
-- GitHub Actions;
-- SiteGround;
-- Meta Ads;
-- Google Ads;
-- TikTok Ads;
-- GA4 e GTM;
-- Brevo;
-- strumenti AI e workflow custom.
-
-La tecnologia, per me, non è il punto di arrivo.
-
-È il mezzo per costruire esperienze, processi e progetti più efficaci.
-
----
-
-## Temi su cui lavoro
-
-Alcuni temi ricorrenti nel mio lavoro:
-
-- branding;
-- web design;
-- e-commerce;
-- content creation;
-- social media;
-- performance marketing;
-- AI applicata ai processi creativi e operativi;
-- personal branding;
-- creator economy;
-- direct-to-consumer;
-- automazioni;
-- sistemi digitali per aziende e brand.
-
----
-
-## Il mio approccio
-
-Cerco di evitare il digitale fatto solo di estetica, trend o strumenti usati a caso.
-
-Un progetto per me deve rispondere a domande concrete:
-
-\`\`\`txt
-Che identità ha?
-A chi parla?
-Perché dovrebbe interessare?
-Come viene scoperto?
-Come converte?
-Come cresce?
-Come resta coerente nel tempo?
-\`\`\`
-
-La parte visiva è importante, ma da sola non basta.
-
-Un sito, un brand o un contenuto funzionano quando forma, messaggio, struttura e distribuzione lavorano nella stessa direzione.
-
----
-
-## In breve
-
-Sono **Enrico Toso**, digital builder a Milano e Padova.
-
-Costruisco progetti digitali tra brand, web, e-commerce, contenuti, marketing e AI.
-
-Questo sito raccoglie una parte del mio percorso: quello che faccio, quello che sto costruendo e il modo in cui penso il digitale.
-
-Se vuoi capire da dove partire, apri il Finder.
-
-Se vuoi andare dritto al punto, apri Mail.`
-},
+Per scrivermi apri Mail. E se ti piacciono i vecchi video, prova a digitare 2016 nel Terminale.`
+    },
     {
       id: 'raviez',
       name: 'Raviez',
       type: 'folder',
       path: '/Desktop/Raviez',
       description:
-        'Brand DTC di statement apparel costruito come laboratorio reale su prodotto, identità, community e vendita online.',
+        'Le magliette che disegno e vendo dal 2023.',
       children: [
         {
+          id: 'raviez-results',
+          name: 'Risultati.note',
+          type: 'note',
+          path: '/Desktop/Raviez/Risultati.note',
+          aspectRatio: 'portrait',
+          mimeType: 'text/plain',
+          noteId: 'raviez-results',
+          description:
+            'Quante magliette ho venduto dal 2023.'
+        },
+        {
           id: 'raviez-overview',
-          name: 'Raviez Overview.md',
+          name: 'La storia di Raviez.md',
           type: 'document',
-          path: '/Desktop/Raviez/Raviez Overview.md',
+          path: '/Desktop/Raviez/La storia di Raviez.md',
           icon: 'MD',
           aspectRatio: 'portrait',
           mimeType: 'text/markdown',
           description:
-            'Raviez è il mio brand di statement apparel: clothing freedom of speech, e-commerce, contenuti, community e prodotto fisico.',
-          content: `# Raviez
+            'Dalla prima frase stampata alle foto per lo shop.',
+          content: `Raviez, dal 2023
 
-Raviez è il mio brand di statement apparel.
+“Pausa Terea”. Due parole che di solito si dicono prima di uscire dall’ufficio. Io le ho messe su una maglietta.
 
-Il posizionamento è diretto: **clothing freedom of speech**. Non voglio costruire un brand che sembri una mission aziendale. Voglio costruire capi che parlano prima ancora che una persona debba spiegarsi.
+Mi piace quando basta leggere la scritta per pensare a una persona precisa. È questo che intendo quando scrivo “clothing freedom of speech”.
 
-Il tono è volutamente ironico, un po' sfacciato e molto poco istituzionale. Raviez prende frasi, mood, piccoli cortocircuiti culturali e li porta su tessuto: tee, baby tee, hoodie e capsule pensate per essere indossate come dichiarazioni.
+Se apri Foto trovi Pausa Terea, Blondes e altri pezzi che abbiamo scattato per il sito. Per ogni uscita scelgo cosa stampare, come fotografarlo e come presentarlo sullo shop. Poi guardo gli ordini e faccio i conti con taglie, spedizioni e margini.
 
----
-
-## Cosa vende
-
-Il catalogo ruota intorno a:
-
-- tee;
-- baby tee;
-- hoodie;
-- capsule e drop tematici;
-- best seller con grafiche e frasi riconoscibili.
-
-Sul sito il brand lavora anche con leve e-commerce semplici ma concrete: spedizione gratuita in Italia sopra gli 80 euro, newsletter con sconto di benvenuto, account cliente, FAQ, tracciamento ordine, spedizioni e resi.
-
----
-
-## Cosa sto costruendo davvero
-
-Raviez per me non è solo un negozio online.
-
-È un laboratorio operativo dove testo:
-
-- identità e tono di voce;
-- prodotto fisico;
-- e-commerce e marginalità;
-- contenuti organici;
-- community Instagram e TikTok;
-- drop, campagne, newsletter e customer journey;
-- relazione tra estetica, ironia e vendita.
-
-La parte interessante è tenere insieme tutto: idea, prodotto, contenuto, piattaforme, customer experience e numeri.
-
----
-
-## Direzione
-
-Voglio che Raviez resti riconoscibile: meno moda generica, più attitudine.
-
-Non mi interessa sembrare un brand perfetto e distante. Mi interessa costruire un progetto che abbia voce, community, prodotti desiderabili e una distribuzione sempre più solida.
-
-Link utili:
-
-- raviez.com;
-- instagram.com/raviez.co;
-- tiktok.com/@raviez.co.`
+Nella nota Risultati ho lasciato i numeri complessivi di Raviez. Per vedere cosa è disponibile oggi, apri raviez.com dalla cartella.`
         },
         {
           id: 'raviez-photos',
@@ -462,17 +262,6 @@ Link utili:
           ]
         },
         {
-          id: 'raviez-results',
-          name: 'Risultati.note',
-          type: 'note',
-          path: '/Desktop/Raviez/Risultati.note',
-          aspectRatio: 'portrait',
-          mimeType: 'text/plain',
-          noteId: 'raviez-results',
-          description:
-            'Risultati e apprendimenti principali del progetto Raviez.'
-        },
-        {
           id: 'raviez-shop',
           name: 'raviez.com',
           type: 'link',
@@ -513,7 +302,7 @@ Link utili:
       type: 'folder',
       path: '/Desktop/Netmarket',
       description:
-        'Ambiente operativo dedicato a branding, siti web, e-commerce, contenuti e strategie digitali.',
+        'L’agenzia di Padova in cui sono cresciuto.',
       children: [
         {
           id: 'netmarket-profile',
@@ -524,7 +313,31 @@ Link utili:
           aspectRatio: 'portrait',
           mimeType: 'text/markdown',
           description:
-            'In Netmarket lavoro su web design, WooCommerce, SEO, branding, contenuti e marketing digitale.'
+            'Come lavoro in agenzia, dal primo bozzetto alle automazioni.',
+          content: `Netmarket · Padova
+
+Sono cresciuto dentro Netmarket. Qui mi occupo dei siti dei clienti e di quello che succede dopo che una persona li ha visitati.
+
+Prendi una richiesta di preventivo. Chi la riceve? Dove la ritrova il giorno dopo? Come fa il collega che richiama il cliente a sapere cosa si sono già detti?
+
+È la parte che mi porta a lavorare sui processi, a scrivere software e a collegare tra loro moduli, CRM ed email. Uso anche l’AI per scrivere e rivedere il codice.
+
+Gli strumenti che uso
+
+Siti e negozi
+WordPress, WooCommerce, Elementor, Astro
+
+Codice
+Visual Studio Code, GitHub, HTML, CSS, JavaScript, PHP
+
+Grafica e video
+Illustrator, Photoshop, Canva, CapCut, DaVinci Resolve, Higgsfield
+
+Campagne e dati
+Meta Ads, Google Ads, TikTok Ads, GA4, GTM, Brevo
+
+AI
+ChatGPT, Codex, Claude`
         },
         {
           id: 'netmarket-app',
@@ -544,7 +357,7 @@ Link utili:
           icon: '↗',
           aspectRatio: 'horizontal',
           url: 'https://www.netmarket.it',
-          favicon: 'https://www.google.com/s2/favicons?domain=www.netmarket.it&sz=128',
+          favicon: '/images/favicon-netmarket.png',
           description: 'Sito ufficiale di Netmarket.'
         }
       ]
@@ -575,7 +388,7 @@ Link utili:
       mimeType: 'video/mp4',
       url: 'https://www.youtube.com/watch?v=GGhU2WUxayk',
       external: true,
-      description: 'Una mia intervista podcast.'
+      description: 'Mi hanno invitato a raccontare il mio percorso in un podcast.'
     },
     {
       id: 'joylife',
@@ -589,7 +402,7 @@ Link utili:
       mimeType: 'image/jpeg',
       url: '/images/joylife.jpg',
       description:
-        'JoyLife è un progetto digitale e di community nato per sperimentare contenuti, eventi, collaborazioni e nuove opportunità creative.'
+        'Con JoyLife abbiamo raccolto gli eventi in un unico posto e ne abbiamo organizzati alcuni insieme ad altri gruppi.'
     },
     {
       id: 'filtri-mm',
@@ -603,7 +416,7 @@ Link utili:
       mimeType: 'image/jpeg',
       url: '/images/filtri-mm.jpg',
       description:
-        'Nel 2020 ho iniziato a sviluppare filtri Instagram personali. In seguito ho iniziato a proporli come servizio commerciale a eventi, discoteche, brand e influencer, raggiungendo un totale di +50M impression.'
+        'Ho iniziato con i miei filtri Instagram nel 2020. Poi li ho creati per discoteche, eventi, brand e influencer. In totale hanno superato 50 milioni di impression.'
     },
     {
       id: 'cir-come-nella-vita',
@@ -617,10 +430,28 @@ Link utili:
       mimeType: 'image/jpeg',
       url: '/images/cir-comenellavita.jpg',
       description:
-        'Come nella vita è un progetto creativo legato a storytelling, produzione visuale e sperimentazione di nuovi linguaggi.'
+        'Nel 2022 io e i miei amici abbiamo girato “Come nella vita”. Quindici minuti di corto, un teatro pieno e 300 persone in sala.'
     }
   ]
 };
+
+// Reuse the original media so the chronological folder stays in sync.
+const milestones = [
+  ['youtube-2016', '2016 · YouTube'],
+  ['filtri-mm', '2020 · I filtri Instagram'],
+  ['cir-come-nella-vita', '2022 · Il corto in teatro'],
+  ['raviez-photo', '2023 · Nasce Raviez'],
+  ['netmarket-profile', 'Oggi · Netmarket']
+];
+fileSystem.children?.push({
+  id: 'history', name: 'La mia storia', type: 'folder', path: '/Desktop/La mia storia',
+  description: 'Dai primi video a quello che faccio oggi.',
+  children: milestones.map(([id, name]) => {
+    const item = flattenFileSystem().find(entry => entry.id === id);
+    if (!item) throw new Error(`Missing milestone: ${id}`);
+    return { ...item, id: `history-${id}`, name, path: `/Desktop/La mia storia/${name}` };
+  })
+});
 
 export function flattenFileSystem(root: FileSystemItem = fileSystem): FileSystemItem[] {
   return [root, ...(root.children ?? []).flatMap((item) => flattenFileSystem(item))];

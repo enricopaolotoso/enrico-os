@@ -17,7 +17,7 @@ function digest(bytes) {
 export async function deploymentResources(distDir) {
   const html = await readFile(resolve(distDir, 'index.html'), 'utf8');
   const paths = new Set([
-    '/', '/enrico-toso/', '/links/', '/sitemap.xml', '/robots.txt', '/social-card.jpg', '/data/spotify.json', '/data/linkedin.json',
+    '/', '/enrico-toso/', '/links/', '/privacy/', '/sitemap.xml', '/robots.txt', '/social-card.jpg', '/data/spotify.json', '/data/linkedin.json',
     '/deployment-verification-missing-page',
   ]);
   for (const match of html.matchAll(/(?:src|href)=["'](\/(?:_astro\/|desktop\.js)[^"']*)["']/g)) {

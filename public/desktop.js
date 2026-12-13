@@ -25,35 +25,35 @@
       target: null,
       placement: 'center',
       title: 'Benvenuto',
-      text: 'Questo sito funziona come un desktop interattivo. Puoi aprire app, cartelle e file come su un computer personale.'
+      text: 'Ti ho lasciato aperto il mio Mac. Cominciamo dalle cartelle?'
     },
     {
       id: 'readme',
       target: '[data-tour-target="readme"]',
       placement: 'right',
       title: 'README.md',
-      text: 'Da qui puoi leggere una panoramica rapida su chi sono, cosa faccio e come ho organizzato il sito.'
+      text: 'Qui ti racconto perché ho tenuto un video del 2016 sul desktop.'
     },
     {
       id: 'finder',
       target: '[data-tour-target="finder"]',
       placement: 'right',
       title: 'Finder',
-      text: 'Apri Finder per esplorare cartelle, progetti, immagini, documenti e contenuti.'
+      text: 'Apri “La mia storia” per sfogliare i miei file in ordine di tempo.'
     },
     {
       id: 'dock',
       target: '[data-tour-target="dock"]',
       placement: 'top',
       title: 'Dock',
-      text: 'Il Dock ti permette di aprire rapidamente le app principali del sito.'
+      text: 'Qui trovi Mail per scrivermi e Spotify per ascoltare le mie playlist.'
     },
     {
       id: 'mail',
       target: '[data-tour-target="mail"]',
       placement: 'top',
       title: 'Contatti',
-      text: 'Apri Mail per contattarmi direttamente dal sito. Da qui puoi inviarmi un messaggio in modo rapido.'
+      text: 'Per scrivermi apri Mail. Se preferisci usare la tua app, trovi anche il tasto “Copia email”.'
     }
   ];
 
@@ -691,7 +691,7 @@
     );
   }
 
-  function initTour() {
+  function initTour(skipIntro) {
     const tour = $('#tour');
     if (!tour) return;
 
@@ -716,6 +716,7 @@
     window.addEventListener('orientationchange', reposition);
     window.addEventListener('scroll', reposition, true);
 
+    if (skipIntro) return;
     let seen = false;
     try {
       seen =
@@ -944,6 +945,22 @@
     });
   }
 
+  function arrangeDesktop() {
+    const area = $('.desktop-items');
+    // Keep a little of the uneven spacing of a real desktop, within separate cells.
+    const positions = [[.2,.22],[.42,.65],[.88,.18],[.62,.75],[.56,.16],[.88,.42],[.22,.16],[.28,.72],[.72,.38]];
+    const cells = $$('.desktop-item', area);
+    const cols = isMobile() && area.clientWidth > area.clientHeight * 1.65 ? 5 : 3;
+    const width = area.clientWidth / cols;
+    const height = area.clientHeight / Math.ceil(cells.length / cols);
+    cells.forEach((item, index) => {
+      const [x, y] = positions[index] || [.5, .5];
+      item.style.maxWidth = `${width - 2}px`;
+      item.style.left = `${index % cols * width + (width - item.offsetWidth) * x}px`;
+      item.style.top = `${Math.floor(index / cols) * height + (height - item.offsetHeight) * y}px`;
+    });
+  }
+
   function bindDesktopItems() {
     $$('.desktop-item').forEach((item) => {
       item.addEventListener('keydown', (event) => {
@@ -1040,7 +1057,7 @@
         } = dragState;
 
         if (mobile) {
-          const minLeft = 4;
+          const minLeft = layerRect.left + 4;
           const minTop = layerRect.top + 4;
           const maxLeft = Math.max(minLeft, window.innerWidth - dragged.offsetWidth - 4);
           const maxTop = Math.max(minTop, window.innerHeight - dragged.offsetHeight - 4);
@@ -1244,15 +1261,16 @@
       try {
         const response = await fetch(form.action, {
           method: 'POST',
+          signal: AbortSignal.timeout?.(15000),
           headers: {
             Accept: 'application/json'
           },
           body: new FormData(form)
         });
 
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === false) {
-          throw new Error(result.message || 'Invio non riuscito');
+        const result = await response.json();
+        if (!response.ok || ![true, 'true'].includes(result?.success)) {
+          throw new Error('Invio non confermato');
         }
 
         form.reset();
@@ -1260,8 +1278,9 @@
         status.textContent = 'Messaggio inviato. Grazie, ti risponderò appena possibile.';
       } catch {
         status.classList.add('is-error');
-        status.textContent = 'Non è stato possibile inviare il messaggio. Riprova tra poco oppure scrivi a enricopaolotoso@gmail.com.';
+        status.textContent = 'Non ho ricevuto conferma dell’invio. Il testo è ancora qui. Puoi copiarlo e scrivermi a enricopaolotoso@gmail.com.';
       } finally {
+        status.scrollIntoView({ block: 'nearest' });
         submit.disabled = false;
         submit.textContent = originalText;
       }
@@ -1311,35 +1330,37 @@
         'open finder|mail|notes|photos|spotify|projects',
         'ls, pwd, whoami, date, clear',
         '',
-        'Easter egg: one-more-thing, sudo make me famous, matrix'
+        'Prova anche: 2016, cinema, one-more-thing, sudo make me famous, matrix'
       ].join('\n'),
-      about: () => 'Sono Enrico Paolo Toso, digital builder a Milano e Padova. Unisco brand, contenuto, web, marketing e AI.',
+      about: () => 'Enrico Toso, classe 2004. Faccio siti e stampo magliette. Prova 2016 o cinema.',
       skills: () => [
         'Core stack:',
         '- brand strategy',
         '- web design ed e-commerce',
         '- content creation',
         '- performance marketing',
-        '- AI workflow e automazioni'
+        '- software e automazioni con Codex'
       ].join('\n'),
       projects: () => {
         openWindow('projects');
         return 'Apro Progetti.app...';
       },
-      raviez: () => 'Raviez è un brand DTC costruito come laboratorio reale su identità, community, contenuto e vendita online.',
-      netmarket: () => 'Netmarket è l’ambiente operativo dedicato a branding, siti, e-commerce, contenuti e strategie digitali.',
+      raviez: () => 'Dal 2023 stampo sulle magliette frasi come “Pausa Terea”. Trovi le foto in Raviez.',
+      netmarket: () => 'È la mia agenzia a Padova. Nella cartella Netmarket trovi anche gli strumenti che uso.',
       contact: () => {
         openWindow('mail');
         return 'Apro Mail... Puoi scrivermi direttamente da lì.';
       },
-      ls: () => 'README.md  Raviez/  Netmarket/  youtube2016.mp4  intervista podcast  joylife.jpg  filtri-mm.jpg',
+      ls: () => fileSystem.children.map(item => item.name + (item.type === 'folder' ? '/' : '')).join('  '),
+      '2016': () => { openItem('history'); return 'Prima riga, primo video. Avevo circa 12 anni.'; },
+      cinema: () => { openItem('cir-come-nella-vita'); return 'Come nella vita · 2022 · 15 minuti · 300 posti occupati.'; },
       pwd: () => '/Users/enrico/portfolio',
       whoami: () => 'enrico-paolo-toso',
       date: () => new Intl.DateTimeFormat('it-IT', {
         dateStyle: 'full',
         timeStyle: 'short'
       }).format(new Date()),
-      'one-more-thing': () => 'Stay hungry. Stay building.',
+      'one-more-thing': () => 'Hai trovato il corto? Digita cinema.',
       matrix: () => [
         '01100101 01101110 01110010 01101001 01100011 01101111',
         'Wake up, builder.',
@@ -1521,7 +1542,7 @@
     const forward = $('[data-finder-forward]', finder);
     const applications = [
       { id: 'finder', name: 'Finder', icon: '/apple-icons/finder.png', description: 'Esplora il file system del portfolio.' },
-      { id: 'projects', name: 'Progetti', icon: '/apple-icons/folder.png', description: 'Case study e progetti costruiti sul campo.' },
+      { id: 'projects', name: 'Progetti', icon: '/apple-icons/folder.png', description: 'Le magliette, i siti e i video a cui ho lavorato.' },
       { id: 'notes', name: 'Note', icon: '/apple-icons/notes.png', description: 'Profilo, manifesto, timeline e principi.' },
       { id: 'photos', name: 'Foto', icon: '/apple-icons/photos.png', description: 'Libreria fotografica personale.' },
       { id: 'mail', name: 'Mail', icon: '/apple-icons/mail.png', description: 'Form di contatto diretto.' },
@@ -2184,7 +2205,7 @@
   }
 
   function initLoader() {
-    window.setTimeout(() => $('#loader')?.classList.add('is-hidden'), 650);
+    $('#loader')?.classList.add('is-hidden');
   }
 
   function initWindowState() {
@@ -2207,6 +2228,7 @@
     bindOpenActions();
     bindWindowControls();
     bindMenuCommands();
+    arrangeDesktop();
     bindDesktopItems();
     bindDragWindows();
     bindDragDesktopItems();
@@ -2221,10 +2243,18 @@
     bindProjectFilters();
     bindSpotify();
     bindSettings();
-    initTour();
+    const showHistory = new URLSearchParams(location.search).get('open') === 'history';
+    initTour(showHistory);
+    if (showHistory) {
+      const lock = $('#mobileLockScreen');
+      lock.hidden = true;
+      lock.classList.add('is-unlocked');
+      openItem('history');
+    }
     initLoader();
     updateDockState();
     window.addEventListener('resize', () => {
+      arrangeDesktop();
       if (isMobile()) layoutMobileWindows();
       else getOpenWindows().forEach(constrainWindow);
     });

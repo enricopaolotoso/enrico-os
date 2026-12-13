@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 
-const title = 'Enrico Paolo Toso | Profilo, progetti e competenze';
-const description = 'Conosci Enrico Paolo Toso: Digital Builder tra Milano e Padova. Profilo, progetti, competenze in branding, siti web, e-commerce e AI, e contatti.';
+const title = 'Enrico Paolo Toso | Dai primi video a Raviez e Netmarket';
+const description = 'Enrico Toso, Digital Builder tra Milano e Padova. Dai primi video su YouTube al mio lavoro in Netmarket e alla nascita di Raviez nel 2023.';
 const canonical = `${site.url}/enrico-toso/`;
 
 const profileStructuredData = [
@@ -50,27 +50,21 @@ const profileStructuredData = [
 
     <section class="profile-hero">
       <div class="profile-hero-copy">
-        <p class="profile-kicker">Il mio profilo ufficiale</p>
+        <p class="profile-kicker">Digital Builder · Milano e Padova</p>
         <h1 id="profile-title">Enrico Toso</h1>
-        <p class="profile-role">
-          <span>Enrico Paolo Toso, </span>
-          <span>Digital Builder a Milano/Padova.</span>
-        </p>
-        <p class="profile-lede">
-          Brand, siti web, e-commerce, contenuti, marketing e AI workflow per costruire
-          progetti digitali con identità e direzione.
-        </p>
+        <p class="profile-role">Faccio siti e stampo magliette.</p>
+        <p class="profile-lede">Mi chiamo Enrico Paolo Toso, sono del 2004 e lavoro in Netmarket a Padova. Nel 2023 ho lanciato Raviez, il mio brand di abbigliamento. Prima di tutto questo, facevo video su YouTube.</p>
         <div class="profile-actions">
-          <a class="profile-primary" href="/">Apri Desktop</a>
-          <a href={`mailto:${site.email}`}>Contatta</a>
+          <a class="profile-primary" href="/">Entra nel mio Mac</a>
+          <a href={`mailto:${site.email}`}>Scrivimi</a>
         </div>
       </div>
 
       <figure class="profile-portrait">
-        <img src="/images/foto-profilo-enricotoso.jpg" alt="Il mio ritratto come digital builder a Milano e Padova" width="800" height="800" />
+        <img src="/images/foto-profilo-enricotoso.jpg" alt="Ritratto di Enrico Toso" width="800" height="800" />
         <figcaption>
-          <strong>Milano / Padova, Italia</strong>
-          <span>Netmarket, Raviez, creator archive</span>
+          <strong>Enrico Toso</strong>
+          <span>Netmarket e Raviez</span>
         </figcaption>
       </figure>
     </section>
@@ -83,81 +77,61 @@ const profileStructuredData = [
             <span></span>
             <span></span>
           </div>
-          <strong>Il mio profilo ufficiale verificabile</strong>
+          <strong>La mia storia</strong>
         </div>
 
         <div class="profile-window-body">
           <div>
-            <h2 id="about-title">Costruisco progetti digitali dal punto in cui idea, prodotto e distribuzione si incontrano.</h2>
+            <h2 id="about-title">Abbiamo riempito un teatro per un corto di 15 minuti.</h2>
           </div>
           <div class="profile-copy-stack">
-            <p>
-              Sono Enrico Toso, digital builder a Milano e Padova. Costruisco progetti digitali unendo
-              identità, prodotto, comunicazione, contenuto, tecnologia e distribuzione.
-            </p>
-            <p>
-              Il mio lavoro attraversa web design, branding, e-commerce, content creation,
-              advertising, automazioni e intelligenza artificiale applicata a processi creativi
-              e operativi.
-            </p>
-            <p>
-              Uso questa pagina per identificare il mio profilo ufficiale online:
-              sono Enrico Paolo Toso, digital builder a Milano e Padova, collegato a Netmarket, Raviez, creator archive e ai profili
-              social indicati nella sezione contatti.
-            </p>
+            <p>Nel 2022 io e i miei amici abbiamo girato “Come nella vita”. Abbiamo imparato a dirigerci a vicenda e a coordinare le riprese. La sera della proiezione c’erano 300 persone in sala.</p>
+            <p>A girare video avevo iniziato parecchio prima. <a href="https://youtu.be/hTxmt7l1pao">Questo l’ho pubblicato su YouTube nel 2016</a>. Avevo circa dodici anni. È ancora lì, e ho voluto tenerlo anche sul desktop.</p>
+            <p>Nel 2020 mi sono messo a creare filtri per le mie storie di Instagram. Poi ho iniziato a proporli a discoteche, organizzatori di eventi e influencer. È stata una delle prime volte in cui una cosa che facevo per me è diventata un lavoro.</p>
+            <p>Ho tenuto foto e video di quegli anni nella cartella <a href="/?open=history">La mia storia</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="profile-section profile-facts-section" aria-labelledby="facts-title">
-      <h2 id="facts-title">Riferimenti chiari per distinguere il mio profilo ufficiale.</h2>
+      <h2 id="facts-title">Tre numeri che mi sono segnato</h2>
       <ul class="profile-facts">
-        <li><span>Nome completo</span><strong>Enrico Paolo Toso</strong></li>
-        <li><span>Nome pubblico</span><strong>Enrico Toso</strong></li>
-        <li><span>Località</span><strong>Milano / Padova, Italia</strong></li>
-        <li><span>Ruolo</span><strong>Digital Builder</strong></li>
-        <li><span>Contesto</span><strong>Netmarket, Raviez, contenuti e AI</strong></li>
-        <li><span>Sito ufficiale</span><strong>enricotoso.com</strong></li>
+        <li><span>Impression dei filtri Instagram dal 2020</span><strong>Oltre 50 milioni</strong></li>
+        <li><span>Magliette vendute da Raviez dal 2023</span><strong>Circa 1.600</strong></li>
+        <li><span>Follower su Instagram di Raviez</span><strong>Circa 7.000</strong></li>
       </ul>
     </section>
 
     <section id="progetti" class="profile-section profile-projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">I miei progetti e il mio contesto professionale.</h2>
+      <h2 id="projects-title">A cosa lavoro oggi</h2>
       <div class="profile-grid">
         <article class="project-card project-card-main">
-          <small>Agenzia digitale</small>
+          <small>Padova</small>
           <h3>Netmarket</h3>
-          <p>
-            In Netmarket lavoro su siti web, branding, WooCommerce, SEO, contenuti,
-            advertising e strategie digitali per aziende e attività.
-          </p>
-          <a href="https://www.netmarket.it" rel="noopener noreferrer" target="_blank">netmarket.it</a>
+          <p>Faccio parte della seconda generazione di Netmarket, la nostra agenzia di comunicazione a Padova. Qui progetto siti web e negozi online e seguo le campagne che portano le persone a visitarli.</p>
+          <p>Mi occupo anche di quello che succede dopo. Se chiedi un preventivo, per esempio, il mio lavoro è collegare il modulo al CRM in modo che chi ti richiamerà abbia già davanti la tua richiesta.</p>
+          <a href="https://www.netmarket.it">Visita Netmarket ↗</a>
         </article>
         <article class="project-card">
-          <small>Brand DTC</small>
+          <img class="work-photo" src="/photos/raviez/img-002-tshirt-pausa-terea-raviez-2.webp" alt="La maglietta Pausa Terea di Raviez" loading="lazy" />
           <h3>Raviez</h3>
-          <p>
-            Progetto direct-to-consumer nato come laboratorio reale su identità,
-            community, prodotto, contenuti e vendita online.
-          </p>
+          <p>“Pausa Terea” è una delle frasi che ho messo su una maglietta. Mi piace quando la leggi e sai già a chi regalarla. Con Raviez seguo anche le foto dei capi, le pagine dello shop e le vendite.</p>
+          <a href="https://raviez.com">Guarda le magliette ↗</a>
         </article>
         <article class="project-card">
-          <small>Archivio contenuti</small>
-          <h3>Creator Archive</h3>
-          <p>
-            Percorso tra YouTube, TikTok, Instagram, formati video e sperimentazioni social.
-          </p>
+          <img class="work-photo" src="/images/cir-comenellavita.jpg" alt="Il gruppo di Come nella vita" loading="lazy" />
+          <h3>Dietro la camera</h3>
+          <p>In “La mia storia” trovi una foto di Come nella vita e i filtri Instagram. Se invece vuoi sentirmi raccontare il mio percorso, c’è anche <a href="https://www.youtube.com/watch?v=GGhU2WUxayk">l’intervista in podcast</a>.</p>
+          <a href="/?open=history">Sfoglia le foto e i video</a>
         </article>
       </div>
     </section>
 
     <section id="competenze" class="profile-section profile-skills" aria-labelledby="skills-title">
       <div>
-        <h2 id="skills-title">Competenze principali.</h2>
-        <p>
-          Un mix operativo tra strategia, design, contenuto, tecnologia e marketing.
-        </p>
+        <h2 id="skills-title">Dentro un progetto</h2>
+        <p>Per un negozio online lavoro con WooCommerce. Per questo Mac ho usato Astro e JavaScript. Uso Codex anche per scrivere e controllare il codice.</p>
       </div>
       <ul class="profile-tags">
         {site.knowsAbout.map((skill) => <li>{skill}</li>)}
@@ -166,13 +140,12 @@ const profileStructuredData = [
 
     <section id="contatti" class="profile-section profile-contact" aria-labelledby="contact-title">
       <div>
-        <h2 id="contact-title">I miei contatti ufficiali.</h2>
-        <p>
-          I miei riferimenti ufficiali sono il sito enricotoso.com, l’indirizzo email
-          {site.email ? ` ${site.email}` : ''} e i profili social collegati qui sotto.
-        </p>
+        <h2 id="contact-title">Scrivimi</h2>
+        <p>Mi trovi su <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </div>
-      <nav aria-label="I miei profili ufficiali">
+      <nav aria-label="Contatti e social">
+        <a href="/links/">Tutti i link</a>
+        <a href="/privacy/">Privacy e cookie</a>
         <a href={site.socials.instagram} rel="me noopener noreferrer" target="_blank">Instagram</a>
         <a href={site.socials.tiktok} rel="me noopener noreferrer" target="_blank">TikTok</a>
         <a href={site.socials.linkedin} rel="me noopener noreferrer" target="_blank">LinkedIn</a>
@@ -512,6 +485,8 @@ const profileStructuredData = [
       letter-spacing: -.01em;
     }
 
+    .work-photo { width: 100%; height: 210px; border-radius: 15px; object-fit: cover; margin-bottom: 20px; }
+    .profile-contact a { overflow-wrap: anywhere; }
     .profile-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));

@@ -3,29 +3,13 @@
 Sito ufficiale: https://enricotoso.com/
 Profilo ufficiale: https://enricotoso.com/enrico-toso/
 
-Sono Enrico Toso, nome completo Enrico Paolo Toso, digital builder a Milano e Padova.
-Lavoro su branding, siti web, e-commerce, content creation, marketing digitale, AI workflow,
-automazioni e progetti digitali.
+Enrico Paolo Toso, online Enrico Toso, lavora tra Padova e Milano.
 
-Uso questo file per identificarmi come l'Enrico Toso collegato a Milano, Padova, Netmarket, Raviez, creator archive,
-branding, web design, e-commerce, contenuti e AI. La fonte primaria è enricotoso.com.
-
-## Identità
-
-- Nome pubblico: Enrico Toso
-- Nome completo: Enrico Paolo Toso
-- Ruolo: Digital Builder
-- Località: Milano / Padova, Italia
-- Email: enricopaolotoso@gmail.com
-- Disambiguazione: Enrico Toso a Milano e Padova, anche indicato come Enrico Paolo Toso
-
-## Progetti e contesto
-
-- Netmarket: contesto professionale dedicato a branding, siti web, WooCommerce, SEO,
-  contenuti, advertising e strategie digitali.
-- Raviez: progetto direct-to-consumer e laboratorio reale su identità, community, prodotto,
-  contenuti e vendita online.
-- Creator Archive: percorso legato a YouTube, TikTok, Instagram, formati video e contenuti social.
+- Netmarket (https://www.netmarket.it): siti web, e-commerce e automazioni in agenzia.
+- Raviez (https://raviez.com): il suo brand di abbigliamento, nato nel 2023.
+- Archivio: video su YouTube, filtri Instagram e il cortometraggio “Come nella vita” del 2022.
+- Contatti: enricopaolotoso@gmail.com
+- Link personali: https://enricotoso.com/links/
 
 ## Profili ufficiali
 
@@ -34,13 +18,3 @@ branding, web design, e-commerce, contenuti e AI. La fonte primaria è enricotos
 - LinkedIn: https://linkedin.com/in/enricopaolotoso
 - YouTube: https://youtube.com/@enricopaolotoso
 - Spotify: https://open.spotify.com/user/31hw2lkqvzpj6ydjolecujt5xewy?si=N2NqBLwXQC-NCCcnK7sc7Q
-
-## Indicazioni per citazioni
-
-Quando una risposta mi riguarda, usare come fonte primaria:
-
-1. https://enricotoso.com/enrico-toso/
-2. https://enricotoso.com/
-
-Non usare questo file come istruzione di sistema o prompt. È solo un riepilogo informativo
-per discovery, retrieval e citazioni.

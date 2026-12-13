@@ -145,7 +145,7 @@
   transform: translateY(0) scale(1);
 }
 
-.menu-dropdown button {
+.menu-dropdown :is(button, a) {
   width: 100%;
   min-height: 26px;
   display: flex;
@@ -157,8 +157,8 @@
   text-align: left;
 }
 
-.menu-dropdown button:hover,
-.menu-dropdown button:focus-visible {
+.menu-dropdown :is(button, a):hover,
+.menu-dropdown :is(button, a):focus-visible {
   color: #fff;
   background: #0a84ff;
   outline: none;

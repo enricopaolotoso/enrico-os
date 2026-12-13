@@ -2,10 +2,10 @@ export const site = {
   name: 'Enrico Toso',
   fullName: 'Enrico Paolo Toso',
   alternateName: 'Enrico Paolo Toso',
-  disambiguatingDescription: 'Sono Enrico Paolo Toso, digital builder a Milano e Padova collegato a Netmarket, Raviez e progetti digitali proprietari.',
+  disambiguatingDescription: 'Enrico Toso, creatore di Raviez, lavora in Netmarket a Padova.',
   shortName: 'Enrico',
-  title: 'Enrico Paolo Toso | Digital Builder a Milano e Padova',
-  description: 'Il portfolio di Enrico Paolo Toso, Digital Builder a Milano e Padova: branding, siti web, e-commerce, contenuti e AI. Esplora progetti e competenze.',
+  title: 'Enrico Toso | Digital Builder tra Milano e Padova',
+  description: 'Sono Enrico Paolo Toso. Sul mio desktop trovi il mio lavoro in Netmarket, le magliette di Raviez e i miei primi video su YouTube.',
   url: 'https://enricotoso.com',
   email: 'enricopaolotoso@gmail.com' as string | null,
   location: 'Milano / Padova, Italia',
@@ -21,7 +21,7 @@ export const site = {
   } as Record<string, string | null>,
   affiliations: [
     { name: 'Netmarket', url: 'https://www.netmarket.it' },
-    { name: 'Raviez', url: null }
+    { name: 'Raviez', url: 'https://raviez.com' }
   ],
   knowsAbout: [
     'Branding',
@@ -34,78 +34,48 @@ export const site = {
     'Social Media',
     'Brand Strategy'
   ],
-  intro: {
-    headline: 'Portfolio personale, reimmaginato come un desktop Mac.',
-    text: 'Ogni app, cartella e file apre una parte diversa di ciò che costruisco: brand, siti web, contenuti, e-commerce, AI e progetti digitali.'
-  },
   projects: [
     {
-      name: 'Raviez',
-      kind: 'Brand DTC',
-      date: '2023 — oggi',
-      description: 'Statement apparel brand costruito come laboratorio reale su prodotto, identità, tono di voce, community, contenuti e vendita online.',
-      stats: ['~1.600 magliette vendute', '~7.000 follower Instagram', 'Tee, baby tee, hoodie e drop tematici']
+      name: 'Raviez', kind: 'Abbigliamento', date: 'Dal 2023', image: '/photos/raviez/RAVIEZ_BLONDES-2.jpg',
+      description: 'Ho iniziato a stampare sulle magliette le frasi che mi facevano ridere. Oggi seguo anche le foto, lo shop e le vendite.',
+      stats: ['Circa 1.600 magliette vendute', 'Circa 7.000 follower su Instagram'], item: 'raviez'
     },
     {
-      name: 'Netmarket',
-      kind: 'Agenzia digitale',
-      date: 'Operatività attuale',
-      description: 'Ambiente in cui lavoro su branding, siti web, e-commerce, social content, ADV e strategie digitali per aziende.',
-      stats: ['Web design', 'WooCommerce', 'SEO', 'Branding', 'Marketing']
+      name: 'Netmarket', kind: 'Agenzia a Padova', date: 'Oggi', image: '/images/favicon-netmarket.png',
+      description: 'Creo siti e negozi online. Mi occupo anche di come arrivano le richieste ai clienti e di quali passaggi si possono automatizzare.',
+      stats: ['WooCommerce', 'CRM', 'Automazioni'], item: 'netmarket'
     },
     {
-      name: 'JoyLife',
-      kind: 'Progetto digitale/community',
-      date: 'Sperimentazione',
-      description: 'Spazio di sperimentazione su contenuti, eventi, community e opportunità digitali.',
-      stats: ['Community', 'Contenuti', 'Eventi', 'Sperimentazione']
+      name: 'JoyLife', kind: 'Eventi', date: '', image: '/images/joylife.jpg',
+      description: 'Abbiamo messo insieme un calendario per chi cercava qualcosa da fare la sera. Poi siamo passati dall’altra parte e abbiamo organizzato anche noi degli eventi.',
+      stats: ['Calendario', 'Eventi dal vivo'], item: 'joylife'
     },
     {
-      name: 'Creator Archive',
-      kind: 'Archivio contenuti',
-      date: '2014 — oggi',
-      description: 'Dai primi video YouTube ai contenuti TikTok con milioni di visualizzazioni.',
-      stats: ['Video TikTok da 5M views', 'Account cresciuto fino a ~15K follower', 'Editing, storytelling, format']
+      name: 'Video e filtri', kind: 'Archivio', date: 'Dal 2014', image: '/images/copertina-video.jpg',
+      description: 'Ho cominciato su YouTube. Poi ho creato filtri per Instagram e girato un corto con gli amici. Qui ho raccolto i file di quegli anni.',
+      stats: ['Oltre 50 milioni di impression sui filtri', '300 persone al corto'], item: 'history'
     }
   ],
   notes: [
     {
-      id: 'about',
-      folder: 'Profilo',
-      title: 'Chi sono',
-      body: `Sono Enrico Toso, digital builder a Milano e Padova. Il mio nome completo è Enrico Paolo Toso.\n\nCostruisco brand, siti web, e-commerce, contenuti e progetti digitali combinando comunicazione, marketing, tecnologia e AI.\n\nQuesto portfolio raccoglie una parte del mio percorso tra Netmarket, Raviez e nuove sperimentazioni digitali, con un approccio che unisce identità, prodotto, comunicazione e distribuzione.`
+      id: 'about', folder: 'Profilo', title: 'Chi sono',
+      body: `Sono Enrico Paolo Toso, classe 2004. Online mi trovi come Enrico Toso. Vivo tra Milano e Padova.\n\nHo cominciato con i video. Oggi faccio siti in Netmarket e vendo magliette con Raviez. Per vedere come ci sono arrivato, sul desktop c’è la cartella “La mia storia”.`
     },
     {
-      id: 'manifesto',
-      folder: 'Profilo',
-      title: 'Manifesto operativo',
-      body: `Costruire prima di parlare.\n\nTestare prima di teorizzare.\n\nUnire estetica, business e distribuzione.\n\nCercare progetti con potenziale reale, non solo idee interessanti.`
+      id: 'manifesto', folder: 'Profilo', title: 'Perché un Mac?',
+      body: `Volevo farti curiosare tra i miei file. In una pagina con il curriculum non avrei mai saputo dove mettere un video del 2016 o la playlist che ascolto mentre scrivo codice. Qui stanno benissimo uno accanto all’altra.`
     },
     {
-      id: 'timeline',
-      folder: 'Archivio',
-      title: 'Timeline',
-      body: `2014 — Primi contenuti su YouTube.\n2018 — Filtri Instagram per locali, eventi e brand.\n2020 — Sperimentazioni TikTok e contenuti social.\n2021 — Branding e progetti web.\n2023 — Lancio Raviez.\nOggi — Brand, siti, contenuti, AI e progetti digitali.`
+      id: 'timeline', folder: 'Archivio', title: 'Come nella vita',
+      body: `Nel 2022, con il mio gruppo di amici, ho girato un cortometraggio di circa quindici minuti. Si chiamava “Come nella vita”.\n\nAbbiamo imparato sul set cosa vuol dire dirigere e coordinare le riprese. Alla proiezione abbiamo riempito un teatro. Trecento persone per vedere un quarto d’ora di film :)`
     },
     {
-      id: 'principles',
-      folder: 'Profilo',
-      title: 'Principi',
-      body: `Libertà.\nCostruzione.\nCrescita.\n\nIl denaro è una leva, non il fine.\nLa creatività conta solo se diventa sistema.\nLa velocità conta solo se produce direzione.`
+      id: 'principles', folder: 'Profilo', title: 'Dopo il clic',
+      body: `Quando progetto un modulo, provo a seguirne il percorso fino a chi deve rispondere. Se per richiamare una persona bisogna ricopiare la sua email in tre posti, ho ancora del lavoro da fare.`
     },
     {
-      id: 'raviez-results',
-      folder: 'Raviez',
-      title: 'Risultati Raviez',
-      body: `Circa 1.600 magliette vendute.\n\nCommunity Instagram cresciuta fino a circa 7.000 follower.\n\nRaviez è diventato un laboratorio reale su prodotto fisico, e-commerce, identità, tono di voce, contenuti, community e customer journey.\n\nIl brand lavora su un posizionamento chiaro: clothing freedom of speech. Tee, baby tee, hoodie e drop non sono trattati solo come capi, ma come frasi e atteggiamenti da indossare.\n\nDal sito emergono leve operative concrete: spedizione gratuita in Italia sopra gli 80 euro, newsletter con sconto di benvenuto, tracciamento ordine, FAQ, account cliente, spedizioni e resi.\n\nI prossimi obiettivi sono rendere più solida la distribuzione, aumentare la frequenza dei contenuti, migliorare la marginalità dei drop e far crescere Instagram e TikTok senza perdere il tono diretto del brand.`
+      id: 'raviez-results', folder: 'Raviez', title: 'Raviez in numeri',
+      body: `Dal lancio nel 2023 ho venduto circa 1.600 magliette. Su Instagram siamo arrivati a circa 7.000 follower.\n\nQueste cifre si riferiscono a tutto il brand e non si aggiornano in tempo reale.\n\nAl prossimo lancio voglio capire meglio quanto resta su ogni maglietta una volta pagate produzione e spedizione.`
     }
-  ],
-  modules: [
-    { name: 'Brand Strategy', value: 86, text: 'Naming, posizionamento, identità visiva, architettura del messaggio.' },
-    { name: 'Web & E-commerce', value: 84, text: 'WordPress, WooCommerce, Elementor, customer journey, CRO base.' },
-    { name: 'Content Creation', value: 86, text: 'Video, foto, montaggio, format social, storytelling e community.' },
-    { name: 'Digital Marketing', value: 78, text: 'Funnel, acquisizione, social, advertising, analisi e ottimizzazione.' },
-    { name: 'AI Workflow', value: 80, text: 'Ricerca, ideazione, automazione, sistemi di contenuto e produttività.' },
-    { name: 'Problem Solving', value: 90, text: 'Soluzioni pragmatiche, apprendimento veloce e capacità di esecuzione.' }
   ]
 };

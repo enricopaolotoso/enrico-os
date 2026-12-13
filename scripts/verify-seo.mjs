@@ -15,6 +15,12 @@ for (const [file, path, type] of pages) {
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
   assert.ok(title && title.length <= 65);
   titles.add(title);
+  if (path === '/') assert.ok(title.startsWith('Enrico Toso |'));
+  if (path === '/enrico-toso/') assert.ok(title.startsWith('Enrico Paolo Toso |'));
+  const headings = [...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)];
+  assert.equal(headings.length, 1, path);
+  assert.equal(headings[0][1].replace(/<[^>]+>/g, '').trim(), 'Enrico Toso');
+  if (path !== '/enrico-toso/') assert.match(html, /<a [^>]*href="\/enrico-toso\/"[^>]*>Enrico Toso<\/a>/);
   assert.match(html, /<meta name="description" content="[^"]{80,170}"/);
   assert.match(html, /<meta property="og:image:width" content="2048"/);
   assert.match(html, /<meta property="og:image:height" content="1152"/);
@@ -25,6 +31,9 @@ for (const [file, path, type] of pages) {
   assert.equal(page['@type'], type);
   assert.equal(page.url, origin + path);
   const person = schema.find(item => item['@type'] === 'Person');
+  assert.equal(person.name, 'Enrico Toso');
+  assert.equal(person['@id'], origin + '/#person');
+  assert.deepEqual(person.affiliation.map(org => org.url).sort(), ['https://raviez.com', 'https://www.netmarket.it']);
   assert.deepEqual(person.alternateName, ['Enrico Paolo Toso']);
   assert.equal(person.mainEntityOfPage['@id'], `${origin}/enrico-toso/#webpage`);
   assert.equal(page.mainEntity['@id'], person['@id']);

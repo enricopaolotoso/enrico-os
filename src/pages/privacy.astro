@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Privacy e cookie | Enrico Toso" robots="noindex, follow" canonical={`${site.url}/privacy/`}
+  description="Come gestisco le email che ricevo dal sito, le preferenze del desktop e la scelta sulle statistiche di navigazione.">
+  <main>
+    <nav><a href="/">← Desktop</a><a href="/links/">I miei link</a></nav>
+    <h1>Privacy e cookie</h1>
+    <p>Sono Enrico Paolo Toso, titolare del trattamento dei dati di questo sito. Per qualsiasi domanda puoi scrivermi a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2>Statistiche facoltative</h2>
+    <p>Se mi dai il consenso, uso Google Analytics per capire quali pagine vengono visitate. Google può ricevere dati sul dispositivo e sulla navigazione e salvare cookie nel browser. Puoi cambiare idea qui in qualsiasi momento.</p>
+    <fieldset hidden>
+      <legend>Usare Google Analytics su questo browser?</legend>
+      <label><input type="radio" name="analytics" value="no" /> No</label>
+      <label><input type="radio" name="analytics" value="yes" /> Sì</label>
+      <p role="status"></p>
+    </fieldset>
+    <noscript>Le statistiche sono disattivate con JavaScript spento.</noscript>
+    <h2>Quando mi scrivi</h2>
+    <p>Il modulo Mail usa <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a> per inoltrarmi il tuo indirizzo email, l’oggetto e il messaggio. I tre campi servono per gestire la richiesta e risponderti. Puoi anche scrivermi direttamente via email.</p>
+    <p>Uso questi dati per rispondere alle richieste di preventivo o, per gli altri messaggi, per il legittimo interesse a gestire la corrispondenza. Conservo le email per il tempo necessario a seguire la richiesta e gli eventuali obblighi successivi.</p>
+    <h2>Il desktop e i servizi esterni</h2>
+    <p>Il browser ricorda i file recenti, la chiusura della guida e la preferenza sulle statistiche finché non cancelli i dati del sito. SiteGround ospita il sito e può registrare dati tecnici come l’indirizzo IP per il funzionamento e la sicurezza del servizio.</p>
+    <p>Le copertine musicali possono essere caricate dai server di Spotify, che ricevono la richiesta del browser. Per i servizi esterni possono esserci trattamenti fuori dallo Spazio economico europeo. Consulta le informative di <a href="https://policies.google.com/privacy?hl=it">Google</a> e <a href="https://www.spotify.com/it/legal/privacy-policy/">Spotify</a>.</p>
+    <h2>I tuoi diritti</h2>
+    <p>Puoi contattarmi per chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei dati, oppure per opporti al trattamento. Puoi revocare il consenso senza pregiudicare il trattamento precedente e presentare un reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+  </main>
+</BaseLayout>
+<script>
+  const options = document.querySelector('fieldset')!;
+  const status = options.querySelector('p')!;
+  options.hidden = false;
+  try {
+    const enabled = localStorage.getItem('analytics') === 'yes';
+    options.querySelector<HTMLInputElement>(enabled ? '[value=yes]' : '[value=no]')!.checked = true;
+    status.textContent = enabled ? 'Statistiche attive.' : 'Statistiche disattivate.';
+    options.addEventListener('change', event => {
+      const value = (event.target as HTMLInputElement).value;
+      try {
+        localStorage.setItem('analytics', value);
+      } catch {
+        status.textContent = 'Il browser non ha salvato la preferenza.';
+        return;
+      }
+      if (value === 'no') {
+        for (const pair of document.cookie.split(';')) {
+          const key = pair.trim().split('=')[0];
+          if (!/^_ga(_|$)/.test(key)) continue;
+          for (const domain of ['', '; Domain=enricotoso.com']) {
+            document.cookie = `${key}=; Max-Age=0; Path=/${domain}`;
+          }
+        }
+      }
+      location.reload();
+    });
+  } catch {
+    options.disabled = true;
+    status.textContent = 'Memoria locale non disponibile. Statistiche disattivate.';
+  }
+</script>
+<style>
+  :global(html), :global(body) { overflow:auto; background:#eef0f5; }
+  main { max-width: 720px; margin: 4vh auto; background:white; padding: clamp(20px,5vw,52px); border-radius: 22px; font-size: 16px; line-height:1.55; overflow-wrap:anywhere; }
+  nav { display:flex; justify-content:space-between; }
+  a { color:#005bbb; }
+  h1, h2 { letter-spacing:-.03em; line-height:1.12; }
+  h2 { font-size:21px; margin-top:32px; }
+  fieldset { border:1px solid var(--line); border-radius:14px; padding:16px; }
+  label { display:inline-block; padding:10px 24px 10px 0; cursor:pointer; }
+  fieldset p { margin:0; color:#52525b; }
+</style>

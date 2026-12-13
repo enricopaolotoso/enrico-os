@@ -6,7 +6,11 @@ The canonical origin is https://enricotoso.com. Titles and descriptions live in
 linked Person, WebSite and WebPage/ProfilePage entities. Only visible content
 should be represented by additional structured data; the profile has no FAQ.
 
-`public/sitemap.xml` lists the two indexable canonical pages. Update it whenever
+`public/sitemap.xml` lists the three indexable canonical pages. The homepage leads with
+the public name Enrico Toso. The profile keeps the full name Enrico Paolo Toso
+in its title and biography. The desktop menu and links page link the public name
+to that profile. All three pages reference the same Person. Privacy is noindex.
+Update the sitemap whenever
 an indexable page is added or removed. Dates, priority and frequency are omitted:
 the daily Spotify/LinkedIn rebuild is not evidence of a substantive page change.
 If lastmod is added later, use a verified content modification date, never the

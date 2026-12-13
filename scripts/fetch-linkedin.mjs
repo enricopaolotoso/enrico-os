@@ -28,6 +28,8 @@ async function readExistingData() {
 }
 
 async function save(data) {
+  // Keep configuration and API errors out of the public JSON.
+  data.error = null;
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 }
@@ -76,6 +78,7 @@ async function linkedinFetch(path) {
 if (!accessToken || !authorUrn) {
   const existing = await readExistingData();
   if (existing) {
+    await save(existing);
     console.warn('LinkedIn: secret mancanti. Mantengo il JSON esistente.');
     process.exit(0);
   }

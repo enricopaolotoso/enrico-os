@@ -5,7 +5,7 @@
 
 .window-layer {
   position: absolute;
-  inset: var(--menu-height) 0 0 0;
+  inset: var(--menu-height) 0 calc(var(--dock-height) + 18px);
   z-index: 500;
   pointer-events: none;
 }
@@ -75,7 +75,7 @@
   left: 10px !important;
   top: 10px !important;
   width: calc(100vw - 20px) !important;
-  height: calc(100dvh - var(--menu-height) - 22px) !important;
+  height: calc(100% - 20px) !important;
   border-radius: 13px;
 }
 
