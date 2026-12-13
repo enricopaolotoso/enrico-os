@@ -76,7 +76,7 @@ Per scrivermi apri Mail. E se ti piacciono i vecchi video, prova a digitare 2016
       type: 'folder',
       path: '/Desktop/Raviez',
       description:
-        'Le magliette che disegno e vendo dal 2023.',
+        'Le magliette che disegno e vendo dal 19 marzo 2025.',
       children: [
         {
           id: 'raviez-results',
@@ -87,7 +87,7 @@ Per scrivermi apri Mail. E se ti piacciono i vecchi video, prova a digitare 2016
           mimeType: 'text/plain',
           noteId: 'raviez-results',
           description:
-            'Quante magliette ho venduto dal 2023.'
+            'Quante magliette ho venduto dal 19 marzo 2025.'
         },
         {
           id: 'raviez-overview',
@@ -99,7 +99,7 @@ Per scrivermi apri Mail. E se ti piacciono i vecchi video, prova a digitare 2016
           mimeType: 'text/markdown',
           description:
             'Dalla prima frase stampata alle foto per lo shop.',
-          content: `Raviez, dal 2023
+          content: `Raviez, dal 19 marzo 2025
 
 “Pausa Terea”. Due parole che di solito si dicono prima di uscire dall’ufficio. Io le ho messe su una maglietta.
 
@@ -440,7 +440,7 @@ const milestones = [
   ['youtube-2016', '2016 · YouTube'],
   ['filtri-mm', '2020 · I filtri Instagram'],
   ['cir-come-nella-vita', '2022 · Il corto in teatro'],
-  ['raviez-photo', '2023 · Nasce Raviez'],
+  ['raviez-photo', '19 marzo 2025 · Nasce Raviez'],
   ['netmarket-profile', 'Oggi · Netmarket']
 ];
 fileSystem.children?.push({

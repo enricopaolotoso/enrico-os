@@ -36,7 +36,7 @@ export const site = {
   ],
   projects: [
     {
-      name: 'Raviez', kind: 'Abbigliamento', date: 'Dal 2023', image: '/photos/raviez/RAVIEZ_BLONDES-2.jpg',
+      name: 'Raviez', kind: 'Abbigliamento', date: 'Dal 19 marzo 2025', image: '/photos/raviez/RAVIEZ_BLONDES-2.jpg',
       description: 'Ho iniziato a stampare sulle magliette le frasi che mi facevano ridere. Oggi seguo anche le foto, lo shop e le vendite.',
       stats: ['Circa 1.600 magliette vendute', 'Circa 7.000 follower su Instagram'], item: 'raviez'
     },
@@ -75,7 +75,7 @@ export const site = {
     },
     {
       id: 'raviez-results', folder: 'Raviez', title: 'Raviez in numeri',
-      body: `Dal lancio nel 2023 ho venduto circa 1.600 magliette. Su Instagram siamo arrivati a circa 7.000 follower.\n\nQueste cifre si riferiscono a tutto il brand e non si aggiornano in tempo reale.\n\nAl prossimo lancio voglio capire meglio quanto resta su ogni maglietta una volta pagate produzione e spedizione.`
+      body: `Dal 19 marzo 2025, giorno in cui ho lanciato Raviez, ho venduto circa 1.600 magliette. Su Instagram siamo arrivati a circa 7.000 follower.\n\nQueste cifre si riferiscono a tutto il brand e non si aggiornano in tempo reale.\n\nAl prossimo lancio voglio capire meglio quanto resta su ogni maglietta una volta pagate produzione e spedizione.`
     }
   ]
 };

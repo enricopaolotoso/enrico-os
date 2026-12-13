@@ -1345,7 +1345,7 @@
         openWindow('projects');
         return 'Apro Progetti.app...';
       },
-      raviez: () => 'Dal 2023 stampo sulle magliette frasi come “Pausa Terea”. Trovi le foto in Raviez.',
+      raviez: () => 'Raviez è nato il 19 marzo 2025. Nella cartella trovi le foto delle magliette, tra cui “Pausa Terea”.',
       netmarket: () => 'È la mia agenzia a Padova. Nella cartella Netmarket trovi anche gli strumenti che uso.',
       contact: () => {
         openWindow('mail');
