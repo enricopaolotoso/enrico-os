@@ -15,10 +15,11 @@ async function fixture(t) {
   // Keep Unix socket paths below the macOS length limit as well as Linux's.
   const dir = await mkdtemp('/tmp/enrico-deploy-');
   t.after(() => rm(dir, { recursive: true, force: true }));
-  for (const folder of ['_astro', 'enrico-toso', 'data']) await mkdir(join(dir, folder));
+  for (const folder of ['_astro', 'enrico-toso', 'links', 'data']) await mkdir(join(dir, folder));
   const files = {
     'index.html': '<link href="/_astro/site.css" rel="stylesheet"><script src="/desktop.js?v=release"></script>New release',
     'enrico-toso/index.html': 'Current profile',
+    'links/index.html': 'Current links',
     '404.html': 'Custom not found',
     'sitemap.xml': '<urlset></urlset>',
     'social-card.jpg': 'social image',

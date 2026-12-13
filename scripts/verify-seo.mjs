@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const dist = process.env.DEPLOY_DIR || 'dist';
 const origin = 'https://enricotoso.com';
-const pages = [['index.html', '/', 'WebPage'], ['enrico-toso/index.html', '/enrico-toso/', 'ProfilePage']];
+const pages = [['index.html', '/', 'WebPage'], ['enrico-toso/index.html', '/enrico-toso/', 'ProfilePage'], ['links/index.html', '/links/', 'WebPage']];
 const sitemap = await readFile(`${dist}/sitemap.xml`, 'utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), pages.map(([, path]) => origin + path).sort());
 assert.match(await readFile(`${dist}/robots.txt`, 'utf8'), /Sitemap: https:\/\/enricotoso\.com\/sitemap\.xml/);

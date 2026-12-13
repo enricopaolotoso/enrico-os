@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const { socials } = site;
+const groups = [
+  {
+    title: 'Siti e progetti',
+    links: [
+      { name: 'Il mio sito', detail: 'enricotoso.com', href: '/', icon: '/apple-icons/finder.png' },
+      { name: 'Netmarket', detail: 'La mia agenzia', href: 'https://www.netmarket.it', icon: '/images/favicon-netmarket.png' },
+      { name: 'Raviez', detail: 'Il mio brand', href: 'https://raviez.com', icon: '/images/favicon-raviez.png' }
+    ]
+  },
+  {
+    title: 'Social e musica',
+    links: [
+      { name: 'Instagram', detail: '@enricotosoo', href: socials.instagram, icon: '/apple-icons/app_instagram.webp' },
+      { name: 'LinkedIn', detail: site.fullName, href: socials.linkedin, icon: '/apple-icons/app_linkedin.webp' },
+      { name: 'YouTube', detail: '@enricopaolotoso', href: socials.youtube, icon: '/apple-icons/app_youtube.webp' },
+      { name: 'Spotify', detail: 'Il mio profilo', href: socials.spotify, icon: '/apple-icons/app_spotify.webp' }
+    ]
+  }
+];
+---
+<BaseLayout
+  title="Enrico Toso | I miei link"
+  description="Tutti i link di Enrico Paolo Toso in un unico posto. Visita il mio portfolio, scopri Netmarket e Raviez o seguimi sui social."
+  canonical={`${site.url}/links/`}
+>
+  <main>
+    <article>
+      <header>
+        <span class="lights" aria-hidden="true"></span>
+        I miei link
+        <button hidden aria-label="Condividi questa pagina" title="Condividi">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3M12 14V2m-4 4 4-4 4 4"/>
+          </svg>
+        </button>
+        <span role="status"></span>
+      </header>
+      <img class="portrait" src="/images/foto-profilo-enricotoso.jpg" alt="" width="90" height="90" />
+      <h1>{site.name}</h1>
+      <p>{site.role} · Milano e Padova</p>
+      {groups.map(group => (
+        <nav aria-label={group.title}>
+          {group.links.map(link => link.href && (
+            <a href={link.href}>
+              <img src={link.icon} width="38" height="38" alt="" />
+              <span>{link.name}<small>{link.detail}</small></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 18 18 6M6 6h12v12"/>
+              </svg>
+            </a>
+          ))}
+        </nav>
+      ))}
+    </article>
+  </main>
+</BaseLayout>
+
+<script>
+  const button = document.querySelector('article button');
+  const status = document.querySelector('[role="status"]');
+  if (button && status && (typeof navigator.share === 'function' || navigator.clipboard)) {
+    button.removeAttribute('hidden');
+    button.addEventListener('click', async () => {
+      const url = location.origin + location.pathname;
+      try {
+        if (navigator.share) return await navigator.share({ title: document.title, url });
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Link copiato';
+        setTimeout(() => { status.textContent = ''; }, 2500);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) window.prompt('Copia il link', url);
+      }
+    });
+  }
+</script>
+
+<style>
+  :global(html), :global(body) { overflow: auto; }
+  main {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 14px;
+    background: url('/images/sfondo-desktop.png') center / cover;
+  }
+  article {
+    width: min(100%, 426px);
+    padding: 0 20px 20px;
+    text-align: center;
+    background: rgba(245,247,252,.86);
+    backdrop-filter: blur(28px) saturate(145%);
+    border: 1px solid #ffffffa6;
+    border-radius: 24px;
+    box-shadow: var(--shadow-window);
+  }
+  header {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 46px;
+    font-weight: 600;
+    color: #484850;
+  }
+  .lights {
+    position: absolute;
+    left: 18px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: -19px 0 var(--red), 19px 0 var(--green);
+  }
+  button { position: absolute; right: -12px; padding: 12px; display: grid; }
+  button:hover { color: #005fc8; }
+  [role=status] { position: absolute; }
+  [role=status]:not(:empty) {
+    right: 0; top: 42px; padding: 6px 10px;
+    color: white; background: #242428; border-radius: 8px; font-size: 12px;
+  }
+  .portrait { margin: auto; object-fit: cover; border-radius: 50%; border: 3px solid white; box-shadow: 0 3px 12px #17204b29; }
+  h1 { margin: 8px 0 0; font-size: 29px; letter-spacing: -.04em; }
+  p { margin: 0 0 20px; color: #494953; }
+  nav { margin-top: 14px; border-radius: 16px; background: #ffffffda; }
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    color: var(--text);
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+  }
+  a + a::before { content: ''; position: absolute; inset: 0 0 auto 64px; height: 1px; background: var(--line); }
+  a:hover, a:focus-visible { background: white; color: #005fc8; text-decoration: none; }
+  small { display: block; font-size: 13px; font-weight: 400; color: #575760; }
+  a img { object-fit: contain; border-radius: 9px; }
+  svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+  a svg { margin-left: auto; color: #656570; }
+  @media (max-width: 600px) {
+    main { background-image: url('/images/sfondo-desktop-mobile.jpg'); padding: 12px; }
+    article { padding: 0 12px 12px; }
+    header { margin: 0 6px; }
+  }
+  @media (max-height: 740px) {
+    .portrait { width: 66px; height: 66px; }
+    h1 { margin-top: 4px; font-size: 25px; }
+    p, nav { margin: 0 0 8px; }
+    a { padding-block: 7px; }
+  }
+</style>
